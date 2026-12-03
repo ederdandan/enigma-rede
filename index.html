@@ -100,7 +100,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #04080d;
@@ -141,6 +141,122 @@
       --text-main: #faf5ff;
       --grid-color: rgba(192, 132, 252, 0.07);
     }
+
+
+    /* ===== Temas claros e modo de leitura noturna ===== */
+    [data-theme="paper"] {
+      --bg-base: #f4ecd8;
+      --bg-surface: rgba(251, 246, 233, 0.95);
+      --bg-elevated: #fffaf0;
+      --border-subtle: rgba(120, 85, 45, 0.28);
+      --accent-1: #9a3412;
+      --accent-2: #b45309;
+      --text-main: #3b2f22;
+      --text-muted: #6b5a45;
+      --grid-color: rgba(120, 85, 45, 0.05);
+      --ink-panel: rgba(120, 85, 45, 0.07);
+      --ink-panel-strong: rgba(120, 85, 45, 0.12);
+      --ink-line: rgba(120, 85, 45, 0.22);
+      --c-sky: #1e5a85; --c-amber: #92400e; --c-emerald: #166534; --c-rose: #9f1239; --c-violet: #6b21a8;
+    }
+
+    [data-theme="daylight"] {
+      --bg-base: #eef2f7;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-elevated: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --accent-1: #0369a1;
+      --accent-2: #b45309;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --grid-color: rgba(15, 23, 42, 0.04);
+      --ink-panel: rgba(15, 23, 42, 0.04);
+      --ink-panel-strong: rgba(15, 23, 42, 0.08);
+      --ink-line: rgba(15, 23, 42, 0.14);
+      --c-sky: #0369a1; --c-amber: #b45309; --c-emerald: #047857; --c-rose: #be123c; --c-violet: #6d28d9;
+    }
+
+    /* Leitura noturna: fundo quente e escuro, sem luz azul, baixo contraste confortável */
+    [data-theme="night"] {
+      --bg-base: #15110c;
+      --bg-surface: rgba(30, 25, 19, 0.96);
+      --bg-elevated: #241e17;
+      --border-subtle: rgba(214, 170, 110, 0.18);
+      --accent-1: #d6a76a;
+      --accent-2: #c98b4f;
+      --text-main: #e6d5b8;
+      --text-muted: #a8957a;
+      --grid-color: transparent;
+      --ink-panel: rgba(0, 0, 0, 0.22);
+      --ink-panel-strong: rgba(255, 220, 170, 0.06);
+      --ink-line: rgba(214, 170, 110, 0.16);
+      --c-sky: #d6a76a; --c-amber: #e0b070; --c-emerald: #b5b97a; --c-rose: #d38a74; --c-violet: #c9a0a0;
+    }
+
+    /* Superfícies e linhas (todos os temas novos) */
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="bg-black/"], [class*="bg-slate-950/"], .bg-slate-950, .bg-slate-900):not(.floating-sticker) {
+      background-color: var(--ink-panel);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) .fixed.inset-0[class*="bg-black/"] {
+      background-color: rgba(30, 22, 12, 0.5) !important;
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) [class*="bg-white/"] {
+      background-color: var(--ink-panel-strong);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="border-white/"], [class*="border-sky-"], [class*="border-amber-"], [class*="border-emerald-"], [class*="border-rose-"], [class*="border-purple-"], [class*="border-teal-"], [class*="border-indigo-"], [class*="border-orange-"], [class*="border-lime-"], [class*="border-fuchsia-"]) {
+      border-color: var(--ink-line);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="text-sky-"], [class*="text-cyan-"]) { color: var(--c-sky); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="text-amber-"], [class*="text-orange-"]) { color: var(--c-amber); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="text-emerald-"], [class*="text-teal-"], [class*="text-lime-"]) { color: var(--c-emerald); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) [class*="text-rose-"] { color: var(--c-rose); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is([class*="text-purple-"], [class*="text-indigo-"], [class*="text-fuchsia-"]) { color: var(--c-violet); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) :is(.text-white, .text-slate-200, .text-slate-100, .text-slate-300) { color: var(--text-main); }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) .text-slate-950 { color: #0f172a; }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) .bg-clip-text {
+      background-image: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) .cyber-panel {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) select option {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) .floating-sticker {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--accent-1);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"], [data-theme="night"]) ::-webkit-scrollbar-track { background: var(--ink-panel); }
+
+    /* Claros: sombras suaves, campos legíveis */
+    :is([data-theme="paper"], [data-theme="daylight"]) .cyber-panel {
+      box-shadow: 0 10px 28px -14px rgba(60, 40, 20, 0.28);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"]) :is(input:not([type]), input[type="text"], textarea) {
+      color: var(--text-main);
+      background-color: var(--bg-elevated);
+    }
+    :is([data-theme="paper"], [data-theme="daylight"]) ::placeholder { color: var(--text-muted); opacity: 0.8; }
+
+    /* Papel e noturno: tipografia de livro no texto narrativo */
+    :is([data-theme="paper"], [data-theme="night"]) :is(#nodeBriefing, #hintsFeed) {
+      font-family: 'Literata', Georgia, serif;
+      line-height: 1.7;
+    }
+    :is([data-theme="paper"], [data-theme="night"]) #nodeBriefing { font-size: 0.95rem; }
+
+    /* Noturno: menos brilho, sem animações chamativas */
+    [data-theme="night"] .cyber-panel { box-shadow: none; }
+    [data-theme="night"] :is(.animate-pulse, .pulse-glow) { animation: none; }
+    [data-theme="night"] [class*="shadow-emerald-"], [data-theme="night"] [class*="shadow-sky-"] { box-shadow: none; }
+    [data-theme="night"] :is(.bg-emerald-400, [class*="from-emerald-"], [class*="from-sky-"]) {
+      background-image: linear-gradient(90deg, #b9864d, #d6a76a);
+      background-color: #c9965b;
+    }
+    [data-theme="night"] ::selection { background: rgba(214, 167, 106, 0.35); }
 
     * {
       box-sizing: border-box;
@@ -277,6 +393,9 @@
           <option value="crimson">🔴 Crimson Breach</option>
           <option value="arctic">💠 Ghost Arctic</option>
           <option value="arcane">🔮 Arcane Mago</option>
+          <option value="paper">📜 Papel Claro</option>
+          <option value="daylight">☀️ Dia Limpo</option>
+          <option value="night">🌙 Leitura Noturna</option>
         </select>
         <span class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] opacity-70">🎨</span>
       </div>
@@ -456,7 +575,7 @@
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: SHA-256 VALIDATOR, 3-TIER HINTS & STICKERS -->
+    <!-- RIGHT COLUMN: SHA-256 VALIDATOR & 3-TIER HINTS -->
     <section class="lg:col-span-5 flex flex-col gap-3">
       <div class="cyber-panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between flex-1 gap-3.5">
 
@@ -531,27 +650,6 @@
           </div>
         </div>
 
-        <!-- 3. Stickers -->
-        <div class="p-2.5 rounded-2xl bg-black/40 border border-white/10">
-          <div class="text-[10px] uppercase tracking-wider opacity-65 font-bold mb-1.5">Gestos & Stickers do Operador:</div>
-          <div class="grid grid-cols-5 gap-1.5">
-            <button type="button" data-sticker="💻 Acesso Root Concedido!" class="sticker-trigger btn-tactile py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex flex-col items-center">
-              <span class="text-base">💻</span><span class="text-[9px]">Root!</span>
-            </button>
-            <button type="button" data-sticker="🧙‍♂️ Magia Pura no Payload!" class="sticker-trigger btn-tactile py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex flex-col items-center">
-              <span class="text-base">🧙‍♂️</span><span class="text-[9px]">Mago</span>
-            </button>
-            <button type="button" data-sticker="🕵️ Falha Localizada!" class="sticker-trigger btn-tactile py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex flex-col items-center">
-              <span class="text-base">🕵️</span><span class="text-[9px]">Brecha</span>
-            </button>
-            <button type="button" data-sticker="🤯 Firewall Insano!" class="sticker-trigger btn-tactile py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex flex-col items-center">
-              <span class="text-base">🤯</span><span class="text-[9px]">Tenso</span>
-            </button>
-            <button type="button" data-sticker="⚡ Bypass Limpo!" class="sticker-trigger btn-tactile py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex flex-col items-center">
-              <span class="text-base">⚡</span><span class="text-[9px]">Bypass</span>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -2432,6 +2530,9 @@
         }
 
         document.documentElement.setAttribute('data-theme', state.theme);
+        var themeColors = { matrix: '#04080d', crimson: '#120609', arctic: '#07111e', arcane: '#0f071a', paper: '#f4ecd8', daylight: '#eef2f7', night: '#15110c' };
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', themeColors[state.theme] || themeColors.matrix);
         document.getElementById('themeSelect').value = state.theme;
       }
 
@@ -2445,13 +2546,6 @@
         document.body.appendChild(el);
         setTimeout(function () { el.remove(); }, 1950);
       }
-
-      document.querySelectorAll('.sticker-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var rect = btn.getBoundingClientRect();
-          spawnSticker(btn.getAttribute('data-sticker'), rect.left + rect.width / 2, rect.top - 10);
-        });
-      });
 
       // 12. LOCAL OPERATOR LOGIN MODAL
       var draftAvatarType = 'icon';
